@@ -806,9 +806,9 @@ enum CurlVersionType : int
 	LAST
 }
 
-enum CurlMResult : int
+constdef CurlMResult : int
 {
-	CALL_MULTI_PERFORM,
+	CALL_MULTI_PERFORM = -1,
 	OK,
 	BAD_HANDLE,
 	BAD_EASY_HANDLE,
