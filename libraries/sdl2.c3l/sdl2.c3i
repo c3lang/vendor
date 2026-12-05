@@ -2389,7 +2389,7 @@ fn usz wcslcpy(char* dst, char* src, usz maxlen) @cname("SDL_wcslcpy");
 fn usz wcslcat(char* dst, char* src, usz maxlen) @cname("SDL_wcslcat");
 fn char* wcsdup(char* wstr) @cname("SDL_wcsdup");
 fn char* wcsstr(char* haystack, char* needle) @cname("SDL_wcsstr");
-fn int wcscmp(char* str1, char* str2) @cname("");
+fn int wcscmp(char* str1, char* str2) @cname("SDL_wcscmp");
 fn int wcsncmp(char* str1, char* str2, usz maxlen) @cname("SDL_wcsncmp");
 fn int wcscasecmp(char* str1, char* str2) @cname("SDL_wcscasecmp");
 fn int wcsncasecmp(char* str1, char* str2, usz len) @cname("SDL_wcsncasecmp");
