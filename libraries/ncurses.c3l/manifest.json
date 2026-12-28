@@ -1,0 +1,19 @@
+{
+  "provides" : "ncurses",
+  "authors": [ "stalker57241" ],
+  "targets" : {
+    "linux-aarch64" :       { "linked-libraries" : [ "ncursesw", "panelw", "menuw", "formw" ] },
+    "linux-riscv32" :       { "linked-libraries" : [ "ncursesw", "panelw", "menuw", "formw" ] },
+    "linux-riscv64" :       { "linked-libraries" : [ "ncursesw", "panelw", "menuw", "formw" ] },
+    "linux-x86" :           { "linked-libraries" : [ "ncursesw", "panelw", "menuw", "formw" ] },
+    "linux-x64" :           { "linked-libraries" : [ "ncursesw", "panelw", "menuw", "formw" ] },
+
+    "freebsd-x64" :         { "linked-libraries" : [ "ncursesw", "panelw", "menuw", "formw" ] },
+    "netbsd-aarch64" :      { "linked-libraries" : [ "ncursesw", "panelw", "menuw", "formw" ] },
+    "netbsd-x64" :          { "linked-libraries" : [ "ncursesw", "panelw", "menuw", "formw" ] },
+    "openbsd-x64" :         { "linked-libraries" : [ "ncursesw", "panelw", "menuw", "formw" ] },
+
+    "macos-aarch64" :       { "linked-libraries" : [ "ncurses", "panel", "menu", "form" ] },
+    "macos-x64" :           { "linked-libraries" : [ "ncurses", "panel", "menu", "form" ] }
+  }
+}
