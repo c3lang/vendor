@@ -26,6 +26,7 @@ This repository contains external libraries for use with C3.
 - KTX https://github.com/KhronosGroup/KTX-Software
 - Tracy https://github.com/wolfpld/tracy
 - libSpng https://libspng.org/
+- ncurses / ncursesw (including panel, menu, form) https://invisible-island.net
 
 ## Installing libraries from vendor
 
