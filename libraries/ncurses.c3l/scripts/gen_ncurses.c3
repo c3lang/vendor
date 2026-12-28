@@ -377,18 +377,33 @@ fn void generate_type_methods(
         }
 
         if (info.params.len() > 0 && info.params[0].type == target_type && !has_variadic) {
-            String method_name = fn_name;
-			if (type_name == "Screen" && method_name.ends_with("_sp") && method_name.len > 3) {
-				method_name = method_name[0 .. method_name.len - 4];
-			}
-            if (strip_prefix.len > 0 && fn_name.starts_with(strip_prefix) &&
-                fn_name.len > strip_prefix.len + 1 && (*funcs).has_key(fn_name[strip_prefix.len ..]))
-            {
-                method_name = fn_name[strip_prefix.len ..];
+			String method_name = fn_name;
+            if (type_name == "Screen" && method_name.ends_with("_sp") && method_name.len > 3) {
+                method_name = method_name[0 .. method_name.len - 4];
+            } else if (type_name == "Window") {
+                if (strip_prefix.len > 0 && fn_name.starts_with(strip_prefix) &&
+                    fn_name.len > strip_prefix.len + 1 && (*funcs).has_key(fn_name[strip_prefix.len ..]))
+                {
+                    method_name = fn_name[strip_prefix.len ..];
+                }
+            } else if (strip_prefix.len > 0) {
+                String pfx_under = string::tformat("%s_", strip_prefix);       // "menu_"
+                String set_pfx   = string::tformat("set_%s_", strip_prefix);   // "set_menu_"
+                String sfx_under = string::tformat("_%s", strip_prefix);       // "_menu"
+
+                if (method_name.starts_with(pfx_under) && method_name.len > pfx_under.len) {
+                    method_name = method_name[pfx_under.len ..];
+                } else if (method_name.starts_with(set_pfx) && method_name.len > set_pfx.len) {
+                    method_name = string::tformat("set_%s", method_name[set_pfx.len ..]);
+                } else if (method_name.ends_with(sfx_under) && method_name.len > sfx_under.len) {
+                    method_name = method_name[0 .. method_name.len - sfx_under.len - 1];
+                }
             }
+
             if (is_c3_keyword(method_name)) {
                 method_name = string::tformat("%s_", method_name);
             }
+
 
             DString decl;
             DString call;
@@ -555,19 +570,19 @@ fn void generate_macro_wrappers(HashMap{String, FuncInfo}* funcs, DString* out) 
     generate_type_methods(funcs, out, "Screen*", "Screen", "", false);
 	
 	out.append("\n// 7. Idiomatic methods on Panel*\n");
-	generate_type_methods(funcs, out, "Panel*", "Panel", "", false);
+	generate_type_methods(funcs, out, "Panel*", "Panel", "panel", false);
 	
 	out.append("\n// 8. Idiomatic methods on Menu*\n");
-	generate_type_methods(funcs, out, "Menu*",  "Menu",  "", false);
+	generate_type_methods(funcs, out, "Menu*",  "Menu",  "menu", false);
 	
 	out.append("\n// 9. Idiomatic methods on Item*\n");
-	generate_type_methods(funcs, out, "Item*",  "Item",  "", false);
+	generate_type_methods(funcs, out, "Item*",  "Item",  "item", false);
 	
 	out.append("\n// 10. Idiomatic methods on Form*\n");
-	generate_type_methods(funcs, out, "Form*",  "Form",  "", false);
+	generate_type_methods(funcs, out, "Form*",  "Form",  "form", false);
 	
 	out.append("\n// 11. Idiomatic methods on Field*\n");
-	generate_type_methods(funcs, out, "Field*", "Field", "", false);
+	generate_type_methods(funcs, out, "Field*", "Field", "field", false);
 }
 
 extern fn int system(char* command);
